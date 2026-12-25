@@ -1,7 +1,6 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Spotlight } from '@/components/effects/Spotlight'
 import { ErrorNotice } from '@/components/ErrorNotice'
 import { FinalScreen } from '@/components/FinalScreen'
 import { Lobby } from '@/components/Lobby'
@@ -136,10 +135,15 @@ export default function App() {
 
   return (
     <div className="relative min-h-dvh">
-      <Spotlight />
-      <div className="relative mx-auto w-full max-w-3xl px-4 pt-4 pb-16">
-        <div className="mb-4 flex min-h-8 items-center justify-between">
-          <span className="font-mono text-sm font-bold">Reverse Turing</span>
+      <div className="relative mx-auto w-full max-w-2xl px-4 pt-4 pb-16">
+        <div className="mb-6 flex min-h-11 items-center justify-between">
+          <span className="flex items-center gap-2 text-lg font-bold type-heading">
+            <span aria-hidden="true" className="grid size-6 grid-cols-2 gap-0.5">
+              <span className="rounded-full bg-player-a" /><span className="rounded-full bg-player-b" />
+              <span className="rounded-full bg-player-c" /><span className="rounded-full bg-player-d" />
+            </span>
+            Reverse Turing
+          </span>
           {state.sample && <Badge variant="accent">Sample game</Badge>}
         </div>
         <main>
@@ -147,13 +151,13 @@ export default function App() {
             (state.error ? (
               <div className="space-y-3 py-6">
                 <ErrorNotice error={state.error} />
-                <div className="flex gap-2">
-                  <Button className="min-h-11" onClick={() => { dispatch({ type: 'dismiss_error' }); setBootTry((n) => n + 1) }}>Try again</Button>
-                  <Button className="min-h-11" variant="outline" onClick={playAgain}>Start over</Button>
+                <div className="flex gap-3">
+                  <Button onClick={() => { dispatch({ type: 'dismiss_error' }); setBootTry((n) => n + 1) }}>Try again</Button>
+                  <Button variant="outline" onClick={playAgain}>Start over</Button>
                 </div>
               </div>
             ) : (
-              <p role="status" className="py-16 text-center text-muted-foreground">Finding your game...</p>
+              <p role="status" className="py-16 text-center text-xl font-medium text-muted-foreground">Finding your game...</p>
             ))}
           {state.phase === 'lobby' && (
             <Lobby error={state.error} onStart={start} onSample={playSample} voice={voice} voiceSupported={supported} onVoice={setVoice} />
@@ -183,6 +187,17 @@ export default function App() {
             />
           )}
         </main>
+        <footer className="mt-12 border-t border-line pt-5 text-sm text-muted-foreground">
+          Built by{' '}
+          <a
+            href="https://niraj-chordia.vercel.app/"
+            target="_blank"
+            rel="noreferrer"
+            className="font-semibold text-foreground underline underline-offset-4 hover:text-coral"
+          >
+            Niraj Chordia
+          </a>
+        </footer>
       </div>
     </div>
   )

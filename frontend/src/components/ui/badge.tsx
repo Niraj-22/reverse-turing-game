@@ -2,20 +2,17 @@ import type * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
-const badgeVariants = cva(
-  'inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold',
-  {
-    variants: {
-      variant: {
-        default: 'border-input bg-white/5 text-foreground',
-        accent: 'border-primary/40 bg-primary/15 text-primary',
-        danger: 'border-destructive/40 bg-destructive/15 text-destructive',
-        low: 'border-input bg-white/5 text-muted-foreground',
-      },
+const badgeVariants = cva('inline-flex items-center gap-1 whitespace-nowrap rounded-full border-2 px-3 py-0.5 text-sm font-bold', {
+  variants: {
+    variant: {
+      default: 'border-line bg-surface text-foreground',
+      accent: 'border-ink bg-paper text-ink',
+      danger: 'border-ink bg-coral text-ink',
+      low: 'border-line bg-surface text-muted-foreground',
     },
-    defaultVariants: { variant: 'default' },
   },
-)
+  defaultVariants: { variant: 'default' },
+})
 
 function Badge({ className, variant, ...props }: React.ComponentProps<'span'> & VariantProps<typeof badgeVariants>) {
   return <span data-slot="badge" className={cn(badgeVariants({ variant }), className)} {...props} />

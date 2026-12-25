@@ -5,10 +5,16 @@ import { revealLines } from '@/lib/game'
 import { PLAYER } from '@/lib/players'
 import { LETTERS, type Letter, type RoundView } from '@/lib/types'
 import { cn } from '@/lib/utils'
+import { ChatBubble, TypingBubble } from './ChatBubble'
+import { HostMessage } from './HostMessage'
+import { LedMeter } from './LedMeter'
 import { LetterBadge } from './LetterBadge'
+import { RoundNumeral } from './RoundNumeral'
 
-const BUBBLE_STEP = 0.5
-const METER_START = LETTERS.length * BUBBLE_STEP + 0.2
+/** Typing dots first, then each answer lands as a bubble, one every 450 ms. The meters light after the last one. */
+const TYPING = 0.6
+const BUBBLE_STEP = 0.45
+const METER_START = TYPING + LETTERS.length * BUBBLE_STEP + 0.2
 
 interface Props {
   view: RoundView
@@ -27,12 +33,10 @@ export function RevealScreen({ view, rounds, you, finished, nextEndsAt, voice, o
   const mine = view.suspicion[you]
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
-        <h1 ref={heading} tabIndex={-1} className="font-mono text-lg font-bold">
-          Round {view.round} of {rounds}: answers
-        </h1>
-        <p className="text-xl leading-snug font-semibold text-muted-foreground">{view.question}</p>
+    <div className="space-y-8">
+      <div>
+        <RoundNumeral round={view.round} rounds={rounds} suffix=": answers" heading={heading} />
+        <HostMessage>{view.question}</HostMessage>
       </div>
       <p className="sr-only" aria-live="polite">
         Answers revealed. The AIs rate you {mine} percent likely to be the human.
@@ -40,60 +44,51 @@ export function RevealScreen({ view, rounds, you, finished, nextEndsAt, voice, o
 
       <ul className="space-y-4" aria-label="Answers">
         {view.answers.map((a, i) => {
-          const p = PLAYER[a.letter]
           const none = a.text === '(no answer)'
+          const arrives = `${TYPING + i * BUBBLE_STEP}s`
           return (
-            <li key={a.letter} className="flex animate-reveal gap-3" style={{ animationDelay: `${i * BUBBLE_STEP}s` }}>
-              <LetterBadge letter={a.letter} />
-              <div className="min-w-0 flex-1">
-                <p className="mb-1 flex items-center gap-2 font-mono text-xs">
-                  <span className={p.text}>Player {a.letter}</span>
-                  {a.letter === you && <span className="rounded bg-white/10 px-1.5 py-0.5 text-muted-foreground">you</span>}
-                </p>
-                <p className={cn('rounded-2xl rounded-tl-sm border px-4 py-3 text-[15px] leading-relaxed break-words whitespace-pre-wrap', p.border, p.tint, none && 'text-muted-foreground italic')}>
-                  {a.text}
-                </p>
-              </div>
+            <li key={a.letter} className="grid">
+              <TypingBubble letter={a.letter} className="col-start-1 row-start-1 animate-type-out" style={{ animationDelay: arrives }} />
+              <ChatBubble
+                letter={a.letter} label={`Player ${a.letter}`} you={a.letter === you} muted={none}
+                className="col-start-1 row-start-1 animate-bubble-in" style={{ animationDelay: arrives }}
+              >
+                {a.text}
+              </ChatBubble>
             </li>
           )
         })}
       </ul>
 
-      <section aria-labelledby="sus" className="space-y-3 rounded-2xl border bg-card/60 p-4">
+      <section aria-labelledby="sus" className="space-y-4 rounded-lg border-2 border-line bg-surface p-4 shadow-hard">
         <div>
-          <h2 id="sus" className="font-bold">How human each player sounded</h2>
-          <p className="text-sm text-muted-foreground">Average of the AI ratings. Lower is better for you.</p>
+          <h2 id="sus" className="type-heading text-3xl">How human each player sounded</h2>
+          <p className="mt-1 text-base text-muted-foreground">Average of the AI ratings. Lower is better for you.</p>
         </div>
         <ul className="space-y-3">
           {LETTERS.map((l, i) => (
-            <li key={l} className="grid grid-cols-[2rem_1fr_3.25rem] items-center gap-3" aria-label={`Player ${l}${l === you ? ' (you)' : ''}: ${view.suspicion[l]} percent`}>
+            <li key={l} className="grid grid-cols-[2rem_1fr] items-center gap-3" aria-label={`Player ${l}${l === you ? ' (you)' : ''}: ${view.suspicion[l]} percent`}>
               <LetterBadge letter={l} size="sm" />
-              <div className="h-3 overflow-hidden rounded-full bg-white/10">
-                <div
-                  className={cn('h-full animate-meter rounded-full', PLAYER[l].solid)}
-                  style={{ ['--w' as string]: `${view.suspicion[l]}%`, width: `${view.suspicion[l]}%`, animationDelay: `${METER_START + i * 0.15}s` }}
-                />
-              </div>
-              <span className={cn('text-right font-mono text-sm font-bold tabular-nums', l === you && 'text-primary')}>{view.suspicion[l]}%</span>
+              <LedMeter letter={l} value={view.suspicion[l]} delay={METER_START + i * 0.25} highlight={l === you} />
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="why" className="animate-reveal space-y-3" style={{ animationDelay: `${METER_START + 0.9}s` }}>
-        <h2 id="why" className="font-bold">What the AIs noticed</h2>
-        <ul className="space-y-2">
+      <section aria-labelledby="why" className="animate-bubble-in space-y-3" style={{ animationDelay: `${METER_START + 1.3}s` }}>
+        <h2 id="why" className="type-heading text-3xl">What the AIs noticed</h2>
+        <ul className="space-y-3">
           {view.reasons.map((r) => (
-            <li key={r.judge} className="flex gap-3 text-[15px] leading-relaxed">
-              <span className={cn('shrink-0 font-mono font-bold', PLAYER[r.judge].text)}>Player {r.judge}:</span>
+            <li key={r.judge} className="flex gap-3 text-base leading-relaxed">
+              <span className={cn('shrink-0 font-bold', PLAYER[r.judge].text)}>Player {r.judge}:</span>
               <span className="min-w-0 break-words">{r.reason}</span>
             </li>
           ))}
         </ul>
       </section>
 
-      <div className="sticky bottom-0 z-10 -mx-4 flex flex-col gap-2 border-t border-border/60 bg-background/95 px-4 py-3 backdrop-blur sm:flex-row sm:items-center">
-        <Button size="lg" className="min-h-12 w-full sm:w-auto" onClick={onNext}>
+      <div className="sticky bottom-0 z-10 -mx-4 flex flex-col gap-2 border-t-2 border-line bg-ink px-4 py-3 sm:flex-row sm:items-center sm:gap-4">
+        <Button size="lg" className="w-full sm:w-auto" onClick={onNext}>
           {finished ? <Gavel /> : <ArrowRight />}
           {finished ? 'See the verdict' : 'Next round'}
         </Button>

@@ -3,17 +3,19 @@ import { Slot } from 'radix-ui'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
+/** Chunky: 2px border, hard offset shadow, and a press that moves the button 2px into it. */
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-all outline-none select-none active:translate-y-px disabled:pointer-events-none disabled:opacity-50 focus-visible:ring-[3px] focus-visible:ring-ring/60 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border-2 text-base font-bold transition-[transform,box-shadow,background-color] duration-75 outline-none select-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-sm disabled:pointer-events-none disabled:opacity-45 disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground shadow-sm hover:bg-primary/90',
-        secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
-        outline: 'border border-input bg-white/[0.03] hover:bg-white/10',
-        ghost: 'hover:bg-white/10',
+        default: 'border-ink bg-primary text-primary-foreground shadow-hard hover:bg-white',
+        secondary: 'border-line bg-secondary text-secondary-foreground shadow-hard hover:border-paper',
+        outline: 'border-line bg-surface text-foreground shadow-hard hover:border-paper',
+        danger: 'border-ink bg-coral text-ink shadow-hard hover:brightness-105',
+        ghost: 'border-transparent hover:bg-surface-2',
       },
-      size: { default: 'h-10 px-4', sm: 'h-9 px-3', lg: 'h-12 px-6 text-base', icon: 'size-10' },
+      size: { default: 'h-11 px-5', sm: 'h-11 px-4 text-sm', lg: 'h-14 px-7 text-lg', icon: 'size-11' },
     },
     defaultVariants: { variant: 'default', size: 'default' },
   },

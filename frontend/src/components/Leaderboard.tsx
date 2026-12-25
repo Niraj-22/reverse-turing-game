@@ -25,15 +25,15 @@ export function Leaderboard({ limit = 10, title, mine, tabs }: Props) {
   if (!board) return null
   const rows: LeaderRow[] = board[tab].slice(0, limit)
   return (
-    <section aria-labelledby="lb-title" className="rounded-2xl border bg-card/60 p-4">
-      <div className="flex items-center justify-between gap-3">
-        <h2 id="lb-title" className="text-lg font-bold">{title}</h2>
+    <section aria-labelledby="lb-title" className="rounded-lg border-2 border-line bg-surface p-4 shadow-hard">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="lb-title" className="type-heading text-3xl">{title}</h2>
         {tabs && (
-          <div role="group" aria-label="Leaderboard period" className="flex gap-1 rounded-lg bg-white/5 p-1">
+          <div role="group" aria-label="Leaderboard period" className="flex gap-1 rounded-md border-2 border-line bg-ink p-1">
             {(['today', 'all_time'] as const).map((t) => (
               <button
                 key={t} type="button" aria-pressed={tab === t} onClick={() => setTab(t)}
-                className={cn('min-h-9 rounded-md px-3 text-sm font-semibold', tab === t ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}
+                className={cn('min-h-9 rounded-sm px-4 text-sm font-bold', tab === t ? 'bg-paper text-ink' : 'text-muted-foreground hover:text-foreground')}
               >
                 {t === 'today' ? 'Today' : 'All time'}
               </button>
@@ -44,18 +44,18 @@ export function Leaderboard({ limit = 10, title, mine, tabs }: Props) {
       {rows.length === 0 ? (
         <p className="mt-3 text-muted-foreground">No scores yet. Yours could be first.</p>
       ) : (
-        <ol className="mt-3 divide-y divide-border">
+        <ol className="mt-3 divide-y-2 divide-line">
           {rows.map((r) => {
             const you = !!mine && r.nickname === mine.nickname && r.score === mine.score
             return (
-              <li key={`${r.rank}-${r.nickname}`} aria-current={you || undefined} className={cn('flex items-center gap-3 px-2 py-2.5', you && 'rounded-lg bg-primary/10 ring-1 ring-primary/50')}>
-                <span className="w-7 font-mono text-sm text-muted-foreground">{r.rank}</span>
-                <span className="min-w-0 flex-1 truncate font-semibold">
+              <li key={`${r.rank}-${r.nickname}`} aria-current={you || undefined} className={cn('flex items-center gap-3 px-2 py-3', you && 'rounded-md bg-paper text-ink')}>
+                <span className={cn('w-7 font-mono text-base font-bold', you ? 'text-ink' : 'text-muted-foreground')}>{r.rank}</span>
+                <span className="min-w-0 flex-1 truncate text-lg font-bold">
                   {r.nickname}
-                  {you && <span className="ml-2 font-mono text-xs font-normal text-primary">you</span>}
+                  {you && <span className="ml-2 rounded-full bg-ink px-2 py-px text-xs font-bold text-paper">you</span>}
                 </span>
-                <span className="text-sm text-muted-foreground">{r.survived ? 'survived' : 'caught'}</span>
-                <span className="w-10 text-right font-mono font-bold tabular-nums">{r.score}</span>
+                <span className={cn('text-sm font-semibold', you ? 'text-ink' : 'text-muted-foreground')}>{r.survived ? 'survived' : 'caught'}</span>
+                <span className="w-10 text-right font-mono text-lg font-bold tabular-nums">{r.score}</span>
               </li>
             )
           })}

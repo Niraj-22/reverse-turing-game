@@ -6,12 +6,14 @@ import { useFocusOnMount } from '@/hooks/useSpeech'
 import type { UiError } from '@/lib/game'
 import { PLAYER } from '@/lib/players'
 import { store } from '@/lib/storage'
-import type { Letter } from '@/lib/types'
+import { LETTERS, type Letter } from '@/lib/types'
 import { cn } from '@/lib/utils'
-import { CountdownRing } from './CountdownRing'
+import { ChatBubble, TypingBubble } from './ChatBubble'
 import { ErrorNotice } from './ErrorNotice'
+import { HostMessage } from './HostMessage'
 import { LetterBadge } from './LetterBadge'
-import { WaitingLineup } from './Lineup'
+import { RoundNumeral } from './RoundNumeral'
+import { Stopwatch } from './Stopwatch'
 
 export const MAX_CHARS = 280
 
@@ -63,31 +65,31 @@ export function RoundScreen({ gameId, letter, round, rounds, question, endsAt, d
   }
   const canSend = !locked && text.trim().length > 0
   const p = PLAYER[letter]
+  const urgent = !waiting && left <= 10
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center gap-4">
-        <CountdownRing left={left} duration={duration} />
-        <div className="min-w-0 flex-1 space-y-2">
-          <h1 ref={heading} tabIndex={-1} className="font-mono text-lg font-bold">
-            Round {round} of {rounds}
-          </h1>
-          <p className={cn('inline-flex items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-sm font-semibold', p.border, p.tint)}>
-            <LetterBadge letter={letter} size="sm" /> You are Player {letter}
-          </p>
-        </div>
+      <div className="flex items-end justify-between gap-4">
+        <RoundNumeral round={round} rounds={rounds} heading={heading} />
+        <p className={cn('mb-1 inline-flex items-center gap-2 rounded-full border-2 border-ink py-1 pr-4 pl-1 text-base font-bold shadow-hard-sm', p.solidInk)}>
+          <LetterBadge letter={letter} size="sm" className="bg-ink text-paper" /> You are Player {letter}
+        </p>
       </div>
+
+      <Stopwatch left={left} duration={duration} />
       <p className="sr-only" aria-live="polite">{announce}</p>
 
-      <p className="text-2xl leading-snug font-bold text-balance sm:text-3xl">{question}</p>
+      <HostMessage>{question}</HostMessage>
 
       {error && !busy && <ErrorNotice error={error} onRetry={send} onSample={onSample} />}
 
       {busy ? (
-        <div role="status" className="space-y-4 rounded-2xl border bg-card/60 p-4">
-          <p className="font-semibold">The other players are answering...</p>
-          <WaitingLineup you={letter} />
-          <p className="rounded-lg bg-white/5 px-3 py-2 text-[15px] break-words text-muted-foreground">Your answer: {text || '(empty)'}</p>
+        <div role="status" className="space-y-4 pt-2">
+          <p className="text-lg font-bold">The other players are answering...</p>
+          <ChatBubble letter={letter} label="You" you>{text || '(empty)'}</ChatBubble>
+          {LETTERS.filter((l) => l !== letter).map((l) => (
+            <TypingBubble key={l} letter={l} />
+          ))}
         </div>
       ) : (
         <form
@@ -98,28 +100,30 @@ export function RoundScreen({ gameId, letter, round, rounds, question, endsAt, d
           }}
         >
           <label htmlFor="answer" className="sr-only">Your answer</label>
-          <textarea
-            id="answer"
-            value={text}
-            readOnly={locked}
-            maxLength={MAX_CHARS}
-            rows={4}
-            placeholder="Type like a person. Or like an AI. Your call."
-            onChange={(e) => change(e.target.value)}
-            onKeyDown={(e) => {
-              if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && canSend) {
-                e.preventDefault()
-                send()
-              }
-            }}
-            className="block min-h-32 w-full resize-none rounded-xl border border-input bg-card p-3 text-base leading-relaxed outline-none focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-ring/40 read-only:opacity-70"
-          />
-          <div className="sticky bottom-0 z-10 -mx-4 flex items-center gap-3 border-t border-border/60 bg-background/95 px-4 py-3 backdrop-blur">
-            <span className={cn('font-mono text-sm tabular-nums', text.length > 260 ? 'text-destructive' : 'text-muted-foreground')} aria-label={`${text.length} of ${MAX_CHARS} characters`}>
+          <div className="border-beam" data-off={waiting || locked} data-urgent={urgent}>
+            <textarea
+              id="answer"
+              value={text}
+              readOnly={locked}
+              maxLength={MAX_CHARS}
+              rows={4}
+              placeholder="Type like a person. Or like an AI. Your call."
+              onChange={(e) => change(e.target.value)}
+              onKeyDown={(e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && canSend) {
+                  e.preventDefault()
+                  send()
+                }
+              }}
+              className="block min-h-36 w-full resize-none rounded-lg border-2 border-field bg-surface p-4 text-lg leading-relaxed font-medium outline-none placeholder:text-muted-foreground focus-visible:border-paper read-only:opacity-70"
+            />
+          </div>
+          <div className="sticky bottom-0 z-10 -mx-4 flex items-center gap-3 border-t-2 border-line bg-ink px-4 py-3">
+            <span className={cn('font-mono text-sm font-bold tabular-nums', text.length > 260 ? 'text-coral' : 'text-muted-foreground')} aria-label={`${text.length} of ${MAX_CHARS} characters`}>
               {text.length}/{MAX_CHARS}
             </span>
             <span className="hidden text-sm text-muted-foreground sm:inline">Ctrl+Enter sends</span>
-            <Button type="submit" size="lg" className="ml-auto min-h-12 px-8" disabled={!canSend}>
+            <Button type="submit" size="lg" className="ml-auto px-8" disabled={!canSend}>
               <Send /> Submit answer
             </Button>
           </div>

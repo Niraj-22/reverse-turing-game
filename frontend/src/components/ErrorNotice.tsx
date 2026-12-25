@@ -10,21 +10,23 @@ export function ErrorNotice({ error, onRetry, onSample }: { error: UiError; onRe
   const wait = useCountdown(endsAt)
   const canRetry = onRetry && isRetryable(error)
   return (
-    <div role="alert" className="rounded-xl border border-destructive/40 bg-destructive/10 p-4">
-      <p className="text-[15px] leading-relaxed">{error.message}</p>
+    <div role="alert" className="rounded-lg border-2 border-coral bg-surface p-4 shadow-hard">
+      <p className="text-base leading-relaxed font-semibold">{error.message}</p>
       {wait > 0 && <p className="mt-1 font-mono text-sm text-muted-foreground">You can try again in {wait} s.</p>}
-      <div className="mt-3 flex flex-wrap gap-2">
-        {canRetry && (
-          <Button variant="outline" className="min-h-11" onClick={onRetry} disabled={wait > 0}>
-            Retry
-          </Button>
-        )}
-        {onSample && isQuota(error) && (
-          <Button variant="secondary" className="min-h-11" onClick={onSample}>
-            Watch a sample game
-          </Button>
-        )}
-      </div>
+      {(canRetry || (onSample && isQuota(error))) && (
+        <div className="mt-3 flex flex-wrap gap-3">
+          {canRetry && (
+            <Button variant="danger" onClick={onRetry} disabled={wait > 0}>
+              Retry
+            </Button>
+          )}
+          {onSample && isQuota(error) && (
+            <Button variant="secondary" onClick={onSample}>
+              Watch a sample game
+            </Button>
+          )}
+        </div>
+      )}
     </div>
   )
 }

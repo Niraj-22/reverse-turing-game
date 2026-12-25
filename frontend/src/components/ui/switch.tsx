@@ -7,12 +7,12 @@ function Switch({ className, ...props }: React.ComponentProps<typeof SwitchPrimi
     <SwitchPrimitive.Root
       data-slot="switch"
       className={cn(
-        'peer inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-transparent bg-white/20 outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/60 data-[state=checked]:bg-primary',
+        'peer inline-flex h-8 w-14 shrink-0 items-center rounded-full border-2 border-field bg-surface-2 outline-none transition-colors data-[state=checked]:border-ink data-[state=checked]:bg-paper',
         className,
       )}
       {...props}
     >
-      <SwitchPrimitive.Thumb className="pointer-events-none block size-5 translate-x-0.5 rounded-full bg-white shadow transition-transform data-[state=checked]:translate-x-[22px] data-[state=checked]:bg-primary-foreground" />
+      <SwitchPrimitive.Thumb className="pointer-events-none block size-5 translate-x-1 rounded-full bg-muted-foreground transition-transform data-[state=checked]:translate-x-[28px] data-[state=checked]:bg-ink" />
     </SwitchPrimitive.Root>
   )
 }

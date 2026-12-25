@@ -2,15 +2,14 @@ import { PLAYER } from '@/lib/players'
 import { cn } from '@/lib/utils'
 import type { Letter } from '@/lib/types'
 
-const SIZES = { sm: 'size-8 text-sm', md: 'size-10 text-base', lg: 'size-14 text-2xl' }
+const SIZES = { sm: 'size-8 text-sm', md: 'size-11 text-lg', lg: 'size-16 text-3xl' }
 
-/** A player's letter in that player's colour. Letters are always mono. */
+/** The avatar chip: a player's letter on a solid fill of that player's colour, in ink. Letters are always mono. */
 export function LetterBadge({ letter, size = 'md', className }: { letter: Letter; size?: keyof typeof SIZES; className?: string }) {
-  const p = PLAYER[letter]
   return (
     <span
       aria-hidden="true"
-      className={cn('inline-flex shrink-0 items-center justify-center rounded-full border font-mono font-bold', SIZES[size], p.text, p.tint, p.border, className)}
+      className={cn('inline-flex shrink-0 items-center justify-center rounded-full border-2 border-ink font-mono font-bold', SIZES[size], PLAYER[letter].solidInk, className)}
     >
       {letter}
     </span>

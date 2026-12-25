@@ -8,7 +8,7 @@ import { defineConfig } from 'vitest/config'
 const backend = process.env.API_URL ?? 'http://127.0.0.1:8001'
 
 /** The public address of the site. Set SITE_URL on Vercel when a custom domain is added. */
-const SITE_URL = (process.env.SITE_URL ?? 'https://reverse-turing-game.vercel.app').replace(/\/$/, '')
+const SITE_URL = (process.env.SITE_URL ?? 'https://reverse-turing-game-sandy.vercel.app').replace(/\/$/, '')
 
 /** Fills in the address, adds the Search Console tag if there is one, and writes robots.txt and the sitemap. */
 function seo(): Plugin {

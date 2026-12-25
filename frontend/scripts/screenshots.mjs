@@ -30,17 +30,19 @@ for (const [n, w, h, mobile] of [['d', 1280, 800, false], ['m', 390, 844, true]]
   await text('answers'); await wait(900); await shot('5-reveal-early', false); await wait(4500); await shot('5-reveal'); await overflow('reveal')
   await press('Next round'); await text('Round 2 of 3')
   await p.evaluate(() => { localStorage.setItem('x', '1') })
-  // urgent clock: reload mid-round after waiting would take long, so just screenshot a normal round 2
   await shot('6-round2', false)
+  // the last 10 seconds: wait for the clock (45 s round)
+  await wait(37000); await shot('6-round2-urgent', false)
   await p.click('textarea'); await p.keyboard.type('sent a text meant for my sister to my boss'); await press('Submit answer')
   await text('Round 2 of 3: answers'); await press('Next round'); await text('Round 3 of 3')
   await p.click('textarea'); await p.keyboard.type('tv remote batteries dying'); await press('Submit answer')
   await text('Round 3 of 3: answers'); await press('See the verdict'); await text('voted for')
-  await wait(900); await shot('7-final-mid', false); await wait(4000); await shot('7-final'); await overflow('final')
+  await wait(1500); await shot('7-final-mid', false); await wait(6000); await shot('7-final'); await overflow('final')
   console.log(n, 'page errors:', bad.length ? bad : 'none')
   // sample + resume
   await press('Play again'); await text('Start the game')
-  await press('Watch a sample game'); await text('Sample game'); await wait(4500); await shot('8-sample-reveal'); await overflow('sample')
+  await press('Watch a sample game'); await text('Sample game'); await wait(5500); await shot('8-sample-reveal'); await overflow('sample')
+  await press('Next round'); await press('Next round'); await press('See the verdict'); await text('Survived').catch(() => {}); await wait(6500); await shot('9-sample-final'); await overflow('sample-final')
   await p.close()
 }
 await b.close()
