@@ -4,7 +4,7 @@ You are the only human in a group chat with three AI players. Over three rounds 
 question, the answers are revealed together, and the AIs say who they think is the human. Hide among
 them and survive the final vote.
 
-**Live:** https://reverse-turing-game.vercel.app (see [docs/deployment.md](docs/deployment.md))
+**Live:** https://reverse-turing-game-sandy.vercel.app (see [docs/deployment.md](docs/deployment.md))
 
 | Lobby | Reveal | Verdict |
 |---|---|---|
