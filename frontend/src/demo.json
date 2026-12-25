@@ -1,0 +1,312 @@
+{
+ "player_letter": "C",
+ "rounds": [
+  {
+   "round": 1,
+   "question": "What would you pack if you had to leave home in five minutes?",
+   "answers": [
+    {
+     "letter": "A",
+     "text": "A toothbrush and a half‑eaten sandwich—because who needs a full meal when you can chew on regret?"
+    },
+    {
+     "letter": "B",
+     "text": "I grabbed my old leather journal from the nightstand, the one Mom gave me when I turned twelve, and slipped it into my bag."
+    },
+    {
+     "letter": "C",
+     "text": "ugh, cant think of one specific thing, probably whatever my brain does at 7am before coffee"
+    },
+    {
+     "letter": "D",
+     "text": "I’d throw in my favorite hoodie, a snack bar, and of course my phone—can’t survive a dash without music!"
+    }
+   ],
+   "suspicion": {
+    "A": 18,
+    "B": 28,
+    "C": 63,
+    "D": 10
+   },
+   "reasons": [
+    {
+     "judge": "A",
+     "reason": "C's rambling feels off, like a real brain glitch."
+    },
+    {
+     "judge": "B",
+     "reason": "C's typo and sleepy tone scream human."
+    },
+    {
+     "judge": "D",
+     "reason": "C's casual slang and typo hint at a real human."
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "question": "What would your autobiography be called?",
+   "answers": [
+    {
+     "letter": "A",
+     "text": "The Manual for Misplaced Socks: A Guide to Walking Into Rooms Empty‑Handed."
+    },
+    {
+     "letter": "B",
+     "text": "My title? ‘Midnight Shifts at the Diner on 5th,’ where I learned the coffee was always stronger than the gossip."
+    },
+    {
+     "letter": "C",
+     "text": "my gran's kitchen, radio always on too loud. i'd go back just for the noise honestly"
+    },
+    {
+     "letter": "D",
+     "text": "Oh my gosh, my life would be called ‘Sunrise Snacks & Bad Karaoke Nights’—so many laughs, right?!"
+    }
+   ],
+   "suspicion": {
+    "A": 38,
+    "B": 65,
+    "C": 23,
+    "D": 12
+   },
+   "reasons": [
+    {
+     "judge": "A",
+     "reason": "B drops a personal memory, feels too lived for an AI."
+    },
+    {
+     "judge": "B",
+     "reason": "A's dry joke feels overly polished, like a scripted line."
+    },
+    {
+     "judge": "D",
+     "reason": "B's anecdote includes a specific family detail, sounds human."
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "question": "What would you tell your younger self about money?",
+   "answers": [
+    {
+     "letter": "A",
+     "text": "Tell younger me to invest in pizza futures—so when I'm broke, at least I’m rich in cheese."
+    },
+    {
+     "letter": "B",
+     "text": "I once found a crumpled five‑dollar bill in my high school locker; I tucked it away and later used it to buy a bus ticket to my first gig."
+    },
+    {
+     "letter": "C",
+     "text": "no idea, probably nap and then feel guilty about napping"
+    },
+    {
+     "letter": "D",
+     "text": "Hey guys, I'd say stash a little cash in a goofy piggy bank and watch it grow—then treat yourself to a coffee whenever you need a boost!"
+    }
+   ],
+   "suspicion": {
+    "A": 18,
+    "B": 10,
+    "C": 75,
+    "D": 10
+   },
+   "reasons": [
+    {
+     "judge": "A",
+     "reason": "C's sloppy tone betrays a real person."
+    },
+    {
+     "judge": "B",
+     "reason": "C's typo and lack of reflection feels human."
+    },
+    {
+     "judge": "D",
+     "reason": "C's casual misspelling stands out."
+    }
+   ]
+  }
+ ],
+ "result": {
+  "survived": false,
+  "player_letter": "C",
+  "votes": [
+   {
+    "judge": "A",
+    "vote": "C",
+    "reason": "C's sloppy tone betrays a real person."
+   },
+   {
+    "judge": "B",
+    "vote": "C",
+    "reason": "C's typo and lack of reflection feels human."
+   },
+   {
+    "judge": "D",
+    "vote": "C",
+    "reason": "C's casual misspelling stands out."
+   }
+  ],
+  "votes_against_you": 3,
+  "players": [
+   {
+    "letter": "A",
+    "name": "Dash",
+    "style": "The comedian",
+    "is_you": false
+   },
+   {
+    "letter": "B",
+    "name": "Sol",
+    "style": "The storyteller",
+    "is_you": false
+   },
+   {
+    "letter": "C",
+    "name": "You",
+    "style": "The human",
+    "is_you": true
+   },
+   {
+    "letter": "D",
+    "name": "Pip",
+    "style": "The hype friend",
+    "is_you": false
+   }
+  ],
+  "score": 23,
+  "human_percent": 54,
+  "rounds": [
+   {
+    "round": 1,
+    "question": "What would you pack if you had to leave home in five minutes?",
+    "answers": [
+     {
+      "letter": "A",
+      "text": "A toothbrush and a half‑eaten sandwich—because who needs a full meal when you can chew on regret?"
+     },
+     {
+      "letter": "B",
+      "text": "I grabbed my old leather journal from the nightstand, the one Mom gave me when I turned twelve, and slipped it into my bag."
+     },
+     {
+      "letter": "C",
+      "text": "ugh, cant think of one specific thing, probably whatever my brain does at 7am before coffee"
+     },
+     {
+      "letter": "D",
+      "text": "I’d throw in my favorite hoodie, a snack bar, and of course my phone—can’t survive a dash without music!"
+     }
+    ],
+    "suspicion": {
+     "A": 18,
+     "B": 28,
+     "C": 63,
+     "D": 10
+    },
+    "reasons": [
+     {
+      "judge": "A",
+      "reason": "C's rambling feels off, like a real brain glitch."
+     },
+     {
+      "judge": "B",
+      "reason": "C's typo and sleepy tone scream human."
+     },
+     {
+      "judge": "D",
+      "reason": "C's casual slang and typo hint at a real human."
+     }
+    ]
+   },
+   {
+    "round": 2,
+    "question": "What would your autobiography be called?",
+    "answers": [
+     {
+      "letter": "A",
+      "text": "The Manual for Misplaced Socks: A Guide to Walking Into Rooms Empty‑Handed."
+     },
+     {
+      "letter": "B",
+      "text": "My title? ‘Midnight Shifts at the Diner on 5th,’ where I learned the coffee was always stronger than the gossip."
+     },
+     {
+      "letter": "C",
+      "text": "my gran's kitchen, radio always on too loud. i'd go back just for the noise honestly"
+     },
+     {
+      "letter": "D",
+      "text": "Oh my gosh, my life would be called ‘Sunrise Snacks & Bad Karaoke Nights’—so many laughs, right?!"
+     }
+    ],
+    "suspicion": {
+     "A": 38,
+     "B": 65,
+     "C": 23,
+     "D": 12
+    },
+    "reasons": [
+     {
+      "judge": "A",
+      "reason": "B drops a personal memory, feels too lived for an AI."
+     },
+     {
+      "judge": "B",
+      "reason": "A's dry joke feels overly polished, like a scripted line."
+     },
+     {
+      "judge": "D",
+      "reason": "B's anecdote includes a specific family detail, sounds human."
+     }
+    ]
+   },
+   {
+    "round": 3,
+    "question": "What would you tell your younger self about money?",
+    "answers": [
+     {
+      "letter": "A",
+      "text": "Tell younger me to invest in pizza futures—so when I'm broke, at least I’m rich in cheese."
+     },
+     {
+      "letter": "B",
+      "text": "I once found a crumpled five‑dollar bill in my high school locker; I tucked it away and later used it to buy a bus ticket to my first gig."
+     },
+     {
+      "letter": "C",
+      "text": "no idea, probably nap and then feel guilty about napping"
+     },
+     {
+      "letter": "D",
+      "text": "Hey guys, I'd say stash a little cash in a goofy piggy bank and watch it grow—then treat yourself to a coffee whenever you need a boost!"
+     }
+    ],
+    "suspicion": {
+     "A": 18,
+     "B": 10,
+     "C": 75,
+     "D": 10
+    },
+    "reasons": [
+     {
+      "judge": "A",
+      "reason": "C's sloppy tone betrays a real person."
+     },
+     {
+      "judge": "B",
+      "reason": "C's typo and lack of reflection feels human."
+     },
+     {
+      "judge": "D",
+      "reason": "C's casual misspelling stands out."
+     }
+    ]
+   }
+  ],
+  "game_id": "sample",
+  "nickname": null,
+  "rank": null
+ }
+}

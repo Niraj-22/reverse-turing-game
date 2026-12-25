@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* The lineup room. Dark graphite, one acid-lime accent, and one colour per player used wherever that player appears. */
+:root {
+  color-scheme: dark;
+  --background: oklch(0.15 0.008 255);
+  --foreground: oklch(0.96 0.004 255);
+  --card: oklch(0.19 0.009 255);
+  --card-foreground: oklch(0.96 0.004 255);
+  --popover: oklch(0.21 0.01 255);
+  --popover-foreground: oklch(0.96 0.004 255);
+  --primary: oklch(0.91 0.21 128);
+  --primary-foreground: oklch(0.2 0.05 128);
+  --secondary: oklch(0.26 0.01 255);
+  --secondary-foreground: oklch(0.96 0.004 255);
+  --muted: oklch(0.23 0.01 255);
+  --muted-foreground: oklch(0.73 0.012 255);
+  --accent: oklch(0.91 0.21 128);
+  --destructive: oklch(0.7 0.2 22);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 17%);
+  --ring: oklch(0.91 0.21 128);
+  --radius: 0.75rem;
+
+  --player-a: oklch(0.8 0.15 70);
+  --player-b: oklch(0.74 0.13 265);
+  --player-c: oklch(0.8 0.11 200);
+  --player-d: oklch(0.76 0.17 345);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-player-a: var(--player-a);
+  --color-player-b: var(--player-b);
+  --color-player-c: var(--player-c);
+  --color-player-d: var(--player-d);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
+
+  --animate-spotlight: spotlight 14s ease-in-out infinite alternate;
+  --animate-border-spin: border-spin 4s linear infinite;
+  --animate-reveal: reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-meter: meter 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-unmask-in: unmask-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-unmask-out: unmask-out 0.45s ease-in both;
+  --animate-glow: glow 1.6s ease-out 1;
+  --animate-scan: scan 5s ease-in-out infinite;
+  --animate-dots: dots 1.2s ease-in-out infinite;
+  --animate-urgent: urgent 1s ease-in-out infinite;
+  --animate-stamp: stamp 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+
+  @keyframes spotlight {
+    from { transform: translate(-58%, 0) scale(1); opacity: 0.6; }
+    to { transform: translate(-42%, 2rem) scale(1.1); opacity: 1; }
+  }
+  @keyframes border-spin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes meter {
+    from { width: 0; }
+    to { width: var(--w); }
+  }
+  @keyframes unmask-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes unmask-out {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: translateY(-10px); }
+  }
+  @keyframes glow {
+    0% { box-shadow: 0 0 0 0 oklch(0.91 0.21 128 / 0.7); }
+    100% { box-shadow: 0 0 0 14px oklch(0.91 0.21 128 / 0); }
+  }
+  @keyframes scan {
+    0%, 100% { opacity: 0; }
+    12%, 28% { opacity: 1; }
+    42% { opacity: 0; }
+  }
+  @keyframes dots {
+    0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+    40% { opacity: 1; transform: translateY(-3px); }
+  }
+  @keyframes urgent {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+  @keyframes stamp {
+    from { opacity: 0; transform: scale(1.5) rotate(-4deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html, body { overflow-x: clip; }
+  body { @apply bg-background font-sans text-foreground antialiased; font-synthesis: none; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  h1:focus, h2:focus, h3:focus { outline: none; }
+  ::selection { background: oklch(0.91 0.21 128 / 0.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
